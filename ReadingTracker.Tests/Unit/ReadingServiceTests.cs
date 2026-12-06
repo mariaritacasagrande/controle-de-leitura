@@ -352,7 +352,7 @@ internal sealed class ReadingRepositoryFake
     public int QuantidadeConcluida { get; set; }
 
     public List<(Guid UsuarioId, int Ano)> Consultas
-        { get; } = new();
+    { get; } = new();
 
     public ReadingRepositoryFake(Reading? leitura = null)
     {

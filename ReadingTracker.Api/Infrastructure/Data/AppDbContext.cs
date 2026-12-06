@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ReadingTracker.Api.Domain.Entities;
-using System.Reflection.Emit;
 
 namespace ReadingTracker.Api.Infrastructure.Data;
 
@@ -34,25 +33,25 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-             modelBuilder.Entity<Reading>(e =>
-        {
-            e.HasKey(x => x.Id);
-            e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
+        modelBuilder.Entity<Reading>(e =>
+   {
+       e.HasKey(x => x.Id);
+       e.Property(x => x.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
 
-            // Impedir mais de uma leitura ativa do mesmo livro por usuária
-            e.HasIndex(x => new { x.UserId, x.BookId })
-                .IsUnique()
-                .HasFilter("\"Status\" <> 'Lido'");
+       // Impedir mais de uma leitura ativa do mesmo livro por usuária
+       e.HasIndex(x => new { x.UserId, x.BookId })
+           .IsUnique()
+           .HasFilter("\"Status\" <> 'Lido'");
 
-            e.HasOne(x => x.User)
-                .WithMany(u => u.Readings)
-                .HasForeignKey(x => x.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
-            e.HasOne(x => x.Book)
-                .WithMany(b => b.Readings)
-                .HasForeignKey(x => x.BookId)
-                .OnDelete(DeleteBehavior.Restrict);
-        });
+       e.HasOne(x => x.User)
+           .WithMany(u => u.Readings)
+           .HasForeignKey(x => x.UserId)
+           .OnDelete(DeleteBehavior.Cascade);
+       e.HasOne(x => x.Book)
+           .WithMany(b => b.Readings)
+           .HasForeignKey(x => x.BookId)
+           .OnDelete(DeleteBehavior.Restrict);
+   });
 
         modelBuilder.Entity<Review>(e =>
         {

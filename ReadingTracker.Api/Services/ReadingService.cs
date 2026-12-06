@@ -33,7 +33,7 @@ public class ReadingService(
         return ToResponse(reading);
     }
 
-      public async Task<List<ReadingResponse>> GetShelfAsync(Guid userId, ReadingStatus? status, int? year, CancellationToken ct = default)
+    public async Task<List<ReadingResponse>> GetShelfAsync(Guid userId, ReadingStatus? status, int? year, CancellationToken ct = default)
     {
         var list = await readings.GetByUserAsync(userId, status, year, ct);
 

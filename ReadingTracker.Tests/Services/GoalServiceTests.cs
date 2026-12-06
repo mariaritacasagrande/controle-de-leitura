@@ -21,7 +21,7 @@ public class GoalServiceTests
         _sut = new GoalService(_goalRepo, _readingRepo, _timeProvider);
     }
 
-        [Fact]
+    [Fact]
     public async Task CreateAsync_ValidGoal_CalculatesProgressAndMonthlyAverage()
     {
         // 3 livros concluídos em 2026 de uma meta de 12 -> faltam 9 livros em 3 meses = 3.0/mês

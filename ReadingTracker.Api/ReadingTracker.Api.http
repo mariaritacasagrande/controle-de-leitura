@@ -1,6 +1,9 @@
 @ReadingTracker.Api_HostAddress = http://localhost:5037
+@token = SEU_TOKEN_JWT
 
-GET {{ReadingTracker.Api_HostAddress}}/weatherforecast/
+### Consultar livros cadastrados
+GET {{ReadingTracker.Api_HostAddress}}/api/books
 Accept: application/json
+Authorization: Bearer {{token}}
 
 ###
